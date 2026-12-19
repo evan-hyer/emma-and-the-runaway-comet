@@ -13,7 +13,7 @@ public sealed class CometUI {
         var holder=new GameObject("Emma's journal",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
         root=holder.GetComponent<RectTransform>();holder.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
         var scale=holder.GetComponent<CanvasScaler>();scale.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scale.referenceResolution=new Vector2(1600,900);scale.matchWidthOrHeight=.5f;
+        scale.referenceResolution=new Vector2(1600,900);scale.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
         font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         if(!EventSystem.current)new GameObject("Input",typeof(EventSystem),typeof(InputSystemUIInputModule));
     }

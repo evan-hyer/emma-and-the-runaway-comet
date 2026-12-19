@@ -97,7 +97,7 @@ public partial class EmmaAdventure {
                 Ball(w*.48f,.26f+j*.2f,0,.17f,.12f,.17f,berry);
             }
         });
-        lostLight=Prop("Pier's missing light",bridge,Vector3.zero,()=>{
+        lostLight=Prop("Pierre's missing light",bridge,Vector3.zero,()=>{
             Ball(0,.53f,0,.61f,.71f,.61f,"#FF3378");
             Rod(0,.77f,0,0,.9f,0,.22f,candle);Rod(0,.14f,0,0,.24f,0,.22f,candle);
             for(int j=0;j<16;j++){
@@ -105,7 +105,7 @@ public partial class EmmaAdventure {
             }
         });
         goalGem=Star("Golden dock",.39f,yellow);goalGem.SetParent(festivalRoot,false);
-        string[] names={"emma","elijah","evelyn","mosley","nora","pier"};
+        string[] names={"emma","elijah","evelyn","mosley","nora","pierre"};
         for(int i=0;i<6;i++){festivalKids[i]=new Cast3(names[i]);festivalKids[i].root.SetParent(festivalRoot,false);}
     }
     void DrawFestival(){

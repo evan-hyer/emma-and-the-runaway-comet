@@ -4,15 +4,15 @@ using UnityEngine.UI;
 
 public partial class EmmaAdventure {
     const string RideSlot="windowSeatSave1";
-    bool BusUnlocked=>PlayerPrefs.GetInt("windowSeatUnlocked")==1||PlayerPrefs.HasKey("skyBest")||book?.scene=="end";
-    bool RidePending=>BusUnlocked&&PlayerPrefs.HasKey(RideSlot)&&PlayerPrefs.GetInt("windowSeatActive")==1;
+    bool BusUnlocked=>AdventurePrefs.GetInt("windowSeatUnlocked")==1||AdventurePrefs.HasKey("skyBest")||book?.scene=="end";
+    bool RidePending=>BusUnlocked&&AdventurePrefs.HasKey(RideSlot)&&AdventurePrefs.GetInt("windowSeatActive")==1;
     [System.Serializable] sealed class RideData {
         public int beat,step;
         public float walk,miles;
         public bool help;
     }
     RideData ride;
-    readonly string[] riders={"Emma","Elijah","Mosley","Evelyn","Nora","Pier","Miss Peters","Officer Gossett"};
+    readonly string[] riders={"Emma","Elijah","Mosley","Evelyn","Nora","Pierre","Miss Peters","Officer Gossett"};
     readonly string[] pictures={"Red barn","Blue tower","Windmill"};
     readonly int[] taps={0,2,1},cards={2,0,1};
     readonly int[] voices={6,7,7,1,1,2,2,5,0,4,5,3,3,4,4,4,1,5,0,0};
@@ -27,21 +27,22 @@ public partial class EmmaAdventure {
     readonly Transform[] landmarks=new Transform[3],roadside=new Transform[14];
     readonly Cast3[] passengers=new Cast3[8];
     void SaveRide(){
-        PlayerPrefs.SetString(RideSlot,JsonUtility.ToJson(ride));PlayerPrefs.SetInt("windowSeatActive",1);
-        if(Beat==19){PlayerPrefs.SetInt("homeSafe",1);PlayerPrefs.SetInt("festivalMax",FestivalMax);}
-        PlayerPrefs.Save();lastWrite=clock;
+        AdventurePrefs.SetString(RideSlot,JsonUtility.ToJson(ride));AdventurePrefs.SetInt("windowSeatActive",1);
+        if(Beat==19){AdventurePrefs.SetInt("homeSafe",1);AdventurePrefs.SetInt("festivalMax",FestivalMax);}
+        AdventurePrefs.Save();lastWrite=clock;
     }
     void StartRide(){
-        if(FestivalMax>=3)PlayerPrefs.SetInt("festivalMax",FestivalMax);
-        if(PlayerPrefs.HasKey(RideSlot)&&PlayerPrefs.GetInt("homeSafe")==0&&mode!="ride"){ResumeRide();return;}
-        PlayerPrefs.SetInt("homeSafe",0);ride=new RideData();OpenRide();
+        if(FestivalMax>=3)AdventurePrefs.SetInt("festivalMax",FestivalMax);
+        if(AdventurePrefs.HasKey(RideSlot)&&AdventurePrefs.GetInt("homeSafe")==0&&mode!="ride"){ResumeRide();return;}
+        AdventurePrefs.SetInt("homeSafe",0);ride=new RideData();OpenRide();
     }
     void ResumeRide(){
-        try{ride=JsonUtility.FromJson<RideData>(PlayerPrefs.GetString(RideSlot));}catch(System.ArgumentException){ride=null;}
+        try{ride=JsonUtility.FromJson<RideData>(AdventurePrefs.GetString(RideSlot));}catch(System.ArgumentException){ride=null;}
         if(ride==null||ride.beat<0||ride.beat>19||ride.step<0||ride.step>2)ride=new RideData();
         OpenRide();
     }
     void OpenRide(){
+        AdventurePrefs.SetInt("lastChapter",2);
         started=true;if(!journey)MakeJourney();journey.gameObject.SetActive(true);
         ShowRide();
     }
@@ -92,10 +93,10 @@ public partial class EmmaAdventure {
                 ui.Button("Sketch!",465,339,232,Sketch);break;
             case 7:RideLine("Give me that postcard. I'm taking the middle panel. Boys only in this club. You don't get to draw with us.","Speak up");break;
             case 8:
-                ui.Panel(0,280,1260,235,"#102B46F7");ui.Label("Emma   /   Pier took my drawing. What should I do?",0,224,1210,66,31);
-                ui.Button("1   Tell Pier to stop",-282,321,525,()=>RideChoice(false));
+                ui.Panel(0,280,1260,235,"#102B46F7");ui.Label("Emma   /   Pierre took my drawing. What should I do?",0,224,1210,66,31);
+                ui.Button("1   Tell Pierre to stop",-282,321,525,()=>RideChoice(false));
                 ui.Button("2   Ask Nora for help",282,321,525,()=>RideChoice(true));break;
-            case 9:RideLine(ride.help?"I'm with you, Emma. We're stopped now. Let's tell the driver what happened together. Pier, give Emma her picture back.":"I heard you tell him to stop, Emma. I'm with you. Pier, the Window Seat Club is for everybody.");break;
+            case 9:RideLine(ride.help?"I'm with you, Emma. We're stopped now. Let's tell the driver what happened together. Pierre, give Emma her picture back.":"I heard you tell him to stop, Emma. I'm with you. Pierre, the Window Seat Club is for everybody.");break;
             case 10:RideLine(ride.help?"I heard the driver. Here's your picture back. I shouldn't have grabbed it.":"Okay, Emma. You said stop. Here's the whole postcard back. I was wrong to take it.");break;
             case 11:RideLine("Look at the reflection in the glass. A blue water tower! It looks like a giant drum on legs. Let's draw it in the middle.","Find it");break;
             case 13:RideLine("One panel left! The yellow windmill makes a swish like the bus doors. Catch it when it spins past.","Find it");break;
@@ -111,7 +112,7 @@ public partial class EmmaAdventure {
         PoseRide(false);SaveRide();
     }
     void ReturnToSchool(){
-        if(journey)journey.gameObject.SetActive(false);PlayerPrefs.SetInt("windowSeatActive",0);PlayerPrefs.Save();Begin();
+        if(journey)journey.gameObject.SetActive(false);AdventurePrefs.SetInt("windowSeatActive",0);AdventurePrefs.Save();Begin();
     }
     void PromptRide(){
         rideHint.text=Beat==4?"Elijah's rhythm     /     Thump, Ding, Tap      "+ride.step+" / 3":

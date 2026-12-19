@@ -17,7 +17,7 @@ public partial class EmmaAdventure {
     int CrewCount {get{int n=0;for(int i=0;i<4;i++)n+=(crew>>i)&1;return n;}}
     readonly Transform[] markers=new Transform[4];
     void SetupCrew(){
-        crew=PlayerPrefs.GetInt("crew")&15;
+        crew=AdventurePrefs.GetInt("crew")&15;
         string[] names={"hunter","rosie","giada","gossett"};
         for(int i=0;i<4;i++){
             cast[i+5]=new Cast3(names[i]);cast[i+5].root.position=crewSpots[i];
@@ -135,7 +135,7 @@ public partial class EmmaAdventure {
         }
         DrawFlight();
         if(travel>=179){
-            Land();PlayerPrefs.SetInt("skyBest",Mathf.Max(hits,PlayerPrefs.GetInt("skyBest")));PlayerPrefs.Save();
+            Land();AdventurePrefs.SetInt("skyBest",Mathf.Max(hits,AdventurePrefs.GetInt("skyBest")));AdventurePrefs.Save();
             Finish(stars);
         }
     }
@@ -159,7 +159,7 @@ public partial class EmmaAdventure {
         }
         int left=0;for(int i=0;i<4;i++)left+=(backup>>i)&1;
         score.text="RINGS   "+hits+" / 9    /    SAVES   "+left+"    /    A D   steer     ESC   pause";
-        if(feedback<=0)caption.text=gate>=9?"Kingston: Spotlight on! Bring it home, Emma!":gate<3?"Elanor: Hear that? Each ring plays our song!":gate<6?"Mosley: My mirrors are lighting the red rings!":"Kingston: Follow my blue lights to the courtyard!";
+        if(feedback<=0)caption.text=gate>=9?"Kingston: Spotlight on! Bring it home, Emma!":gate<3?"Eleanor: Hear that? Each ring plays our song!":gate<6?"Mosley: My mirrors are lighting the red rings!":"Kingston: Follow my blue lights to the courtyard!";
     }
     void Land(){
         sky.gameObject.SetActive(false);comet.rotation=Quaternion.identity;camVelocity=Vector3.zero;

@@ -8,7 +8,7 @@ public partial class EmmaAdventure {
     readonly Transform[] frameStars=new Transform[2];
     void MakeJourney(){
         journey=new GameObject("The Window Seat Club").transform;journey.position=busOrigin;
-        string[] ids={"emma","elijah","mosley","evelyn","nora","pier","peters","gossett"};
+        string[] ids={"emma","elijah","mosley","evelyn","nora","pierre","peters","gossett"};
         for(int i=0;i<ids.Length;i++){passengers[i]=new Cast3(ids[i]);passengers[i].root.SetParent(journey,false);}
         pin=Star("Speaker",.115f,yellow);pin.SetParent(journey,false);
         signStar=Star("Walk here",.27f,"#49E7D4");signStar.SetParent(journey,false);

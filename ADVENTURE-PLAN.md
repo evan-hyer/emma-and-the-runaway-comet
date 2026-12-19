@@ -7,7 +7,7 @@ Make the missing S matter all the way to the finale. Emma can stand up to Kingst
 ### Playable sequence
 1. Explore the four existing areas. Gather three ribbons, recruit helpers, find stars and resolve Kingston’s sign prank. Bring the S to the comet to open the new chapter. Existing saves with the S can start here.
 2. Cut to the cafeteria. Kingston’s magic trick set off a lunch launcher. Show the incoming food, pan to the team and let the player advance or skip the dialogue. No classmates are targets.
-3. Run left and right to catch five flying snacks before they smash the science fair display. Telegraph the landing lane and arc each throw. Misses cost time only. Switch between Emma, Elanor and Mosley with 1–3. Emma catches with a wide tray, Elanor slows the volley with music, and Mosley sprints. Show the power and catch count on screen.
+3. Run left and right to catch five flying snacks before they smash the science fair display. Telegraph the landing lane and arc each throw. Misses cost time only. Switch between Emma, Eleanor and Mosley with 1–3. Emma catches with a wide tray, Eleanor slows the volley with music, and Mosley sprints. Show the power and catch count on screen.
 4. The jammed machine knocks apart the display. Move to the scattered project pieces, use the indicated teammate and press E. Make each repair visible, with a sound and a new objective. Reveal a lift under the repaired model.
 5. Descend into a fictional workshop. Reveal a giant mechanical cat with moving ears, eyes and paws. Restore three stations in a different order. The song calms the mascot, the mirror redirects its signal and Emma repairs the controls. Give Kingston a part in resolving the mess. End on the comet decoration choice, flight and class celebration.
 

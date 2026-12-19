@@ -10,7 +10,7 @@ Elijah hears the bus wheels in the garden. Five mushroom bells respond to taps. 
 Evelyn and Mosley need to bring the light past the water tower. Emma sails a folded paper boat on a five-by-five pond. One key sends the boat straight until it reaches a rock, a bank or the golden dock. Solve three layouts with increasingly long shortest routes. A route finder supplies one legal move at a time. Reset just this pond if stranded. The mill wheel turns and sends the light up to the festival.
 
 ## 5 • Windmill Night
-Nora is waiting at the windmill. Pier has volunteered to tie down the decorations. Walk across three festival bridges, timing each step between moving gusts. The second and third crossings add lanes and speed. Contact returns Emma only to the foot of the current bridge. An optional calm mode slows the gusts. At the top, echo one last six-note phrase to light the lanterns. Everyone gets a place in the final picture.
+Nora is waiting at the windmill. Pierre has volunteered to tie down the decorations. Walk across three festival bridges, timing each step between moving gusts. The second and third crossings add lanes and speed. Contact returns Emma only to the foot of the current bridge. An optional calm mode slows the gusts. At the top, echo one last six-note phrase to light the lanterns. Everyone gets a place in the final picture.
 
 ## Access, saves and checks
 Unlock the garden at the Level 2 porch, including existing completed saves. A chapter menu shows earned adventures. Keep an independent checkpoint per level so revisiting an earlier one does not erase later work. Save answers, position, completed rounds, calm mode and celebration state. Support keyboard, mouse, pause and a return to the title.

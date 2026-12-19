@@ -14,9 +14,9 @@ public partial class EmmaAdventure {
     bool started;
     bool HasSave=>book!=null||story.done>0||story.stars!=0||crew!=0||returned;
     void ReadBook(){
-        if(!PlayerPrefs.HasKey(Slot))return;
+        if(!AdventurePrefs.HasKey(Slot))return;
         try{
-            var b=JsonUtility.FromJson<Bookmark>(PlayerPrefs.GetString(Slot));
+            var b=JsonUtility.FromJson<Bookmark>(AdventurePrefs.GetString(Slot));
             if(b==null||b.version!=1||b.chapter<0||b.chapter>7||b.player<0||b.player>2||
                 b.gate<0||b.gate>9||b.repairs<0||b.repairs>3||b.caught<0||b.caught>5)return;
             book=b;
@@ -30,7 +30,7 @@ public partial class EmmaAdventure {
             travel=travel,x=x,backup=backup,streak=streak,stars=stars,
             scene=InChapter?"mission":mode=="flight"||mode=="airPause"?"flight":mode=="end"?"end":
                 mode=="puzzle"||mode=="demo"||mode=="puzzlePause"?"puzzle":mode=="brief"?"brief":"walk"};
-        PlayerPrefs.SetString(Slot,JsonUtility.ToJson(book));lastWrite=clock;
+        AdventurePrefs.SetString(Slot,JsonUtility.ToJson(book));lastWrite=clock;
     }
     void OnApplicationQuit(){if(started&&mode!="title")Save();}
     void OnApplicationFocus(bool focused){if(!focused&&started&&mode!="title")Save();}

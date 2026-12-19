@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -17,7 +17,7 @@ public partial class EmmaAdventure : MonoBehaviour {
     Vector3 Spot(int index)=>Rival(index)?KingstonSpot:new Vector3(14*index+2,0,0);
     string Speaker(int index)=>index>=4?crewNames[index-4]:Rival(index)?"Kingston":story.friends[index];
     readonly Transform[] secrets=new Transform[4];
-    readonly string[] ids={"emma","peters","elanor","mosley"};
+    readonly string[] ids={"emma","peters","eleanor","mosley"};
     readonly Vector3[] starPos={new Vector3(-3,.8f,.7f),new Vector3(11,.8f,-3),new Vector3(25,.8f,.9f),new Vector3(39,.8f,-3)};
     Unity.Cinemachine.CinemachineCamera rig; Camera cam; Transform hero,comet; CometUI ui; AudioSource music,fx;
     Vector3 velocity,camVelocity; Vector3? destination;
@@ -43,7 +43,7 @@ public partial class EmmaAdventure : MonoBehaviour {
         volume.profile.Add<Tonemapping>().mode.Override(TonemappingMode.Neutral);
         music=gameObject.AddComponent<AudioSource>();fx=gameObject.AddComponent<AudioSource>();
         music.loop=true;music.clip=Resources.Load<AudioClip>("score");music.volume=.35f;
-        mute=PlayerPrefs.GetInt("quiet")==1;music.mute=fx.mute=mute;music.Play();
+        mute=AdventurePrefs.GetInt("quiet")==1;music.mute=fx.mute=mute;music.Play();
         new Rig("Maple Grove Elementary School").Paint(School3.Draw);
         for(int i=0;i<4;i++){
             cast[i]=new Cast3(ids[i]);cast[i].root.position=new Vector3(i==0?-1:14*(i-1)+2,0,i==0?-2:0);
@@ -51,12 +51,12 @@ public partial class EmmaAdventure : MonoBehaviour {
             secrets[i]=Star("Hidden star",.24f,"#FFBC1A");secrets[i].position=starPos[i];
         }
         cast[4]=new Cast3("kingston");cast[4].root.position=KingstonSpot;
-        SetupCrew();returned=PlayerPrefs.GetInt("signReturned")==1;
+        SetupCrew();returned=AdventurePrefs.GetInt("signReturned")==1;
         hero=cast[0].root;comet=Star("Paper Comet",.62f,"#FFCC32");pointer=Star("Next friend",.17f,"#42E9D2");
         var face=new Rig("Smile");face.root.SetParent(comet,false);
         face.Paint(()=>{foreach(int d in new[]{-1,1})Ball(.112f*d,.02f,.088f,.057f,.085f,.04f,"#281D3B");
             for(int j=-3;j<=3;j++)Ball(j*.022f,-.109f+.004f*j*j,.09f,.028f,.027f,.025f,"#602337");});
-        story.done=Mathf.Clamp(PlayerPrefs.GetInt("ribbons"),0,3);story.stars=PlayerPrefs.GetInt("stars");
+        story.done=Mathf.Clamp(AdventurePrefs.GetInt("ribbons"),0,3);story.stars=AdventurePrefs.GetInt("stars");
         ui=new CometUI();ReadBook();Title();
     }
     Transform Star(string label,float radius,string color){
@@ -69,20 +69,9 @@ public partial class EmmaAdventure : MonoBehaviour {
         m.vertices=verts;m.triangles=tris;m.RecalculateNormals();obj.GetComponent<MeshFilter>().sharedMesh=m;obj.GetComponent<MeshRenderer>().sharedMaterial=Ink(color);return obj.transform;
     }
     void Play(string clip){var a=Resources.Load<AudioClip>(clip);if(a)fx.PlayOneShot(a,.65f);}
-    void Save(){if(mode=="festivalMap")return;if(mode=="festival"||mode=="festivalPause"){SaveFestival();return;}if(mode=="ride"||mode=="ridePause"){SaveRide();return;}WriteBook();PlayerPrefs.SetInt("crew",crew);PlayerPrefs.SetInt("signReturned",returned?1:0);PlayerPrefs.SetInt("stars",story.stars);PlayerPrefs.SetInt("ribbons",story.done);PlayerPrefs.SetInt("quiet",mute?1:0);PlayerPrefs.Save();}
+    void Save(){if(mode=="festivalMap")return;if(mode=="festival"||mode=="festivalPause"){SaveFestival();return;}if(mode=="ride"||mode=="ridePause"){SaveRide();return;}WriteBook();AdventurePrefs.SetInt("crew",crew);AdventurePrefs.SetInt("signReturned",returned?1:0);AdventurePrefs.SetInt("stars",story.stars);AdventurePrefs.SetInt("ribbons",story.done);AdventurePrefs.SetInt("quiet",mute?1:0);AdventurePrefs.Save();}
     void Set(string state){fx.pitch=1;mode=state;advance=null;destination=null;ui.Clear();StopAllCoroutines();walking=false;}
-    void Title(){
-        Set("title");ui.Cover();advance=Begin;
-        if(RidePending)ui.Button("Back to Level 1",398,230,355,ReturnToSchool,false);
-        else if(BusUnlocked)ui.Button("Level 2   /   Bus ride",398,230,355,StartRide,false);
-        else if(book?.chapter==7&&book.scene=="walk"&&returned&&story.done==3)
-            ui.Button("Level 1   /   Final flight",398,230,395,()=>{Begin();hero.position=new Vector3(43,0,-1);selected=3;Choice();},false);
-        if(RidePending)advance=ResumeRide;
-        ui.Button(RidePending?"Continue bus ride":HasSave?"Continue adventure":"Play in 3D",-430,230,350,()=>{if(RidePending)ResumeRide();else Begin();});
-        if(FestivalMax>=3){ui.Button("Levels 3 - 5   /   Lantern Festival",FestivalLast>=3?-325:0,130,520,FestivalMap);if(FestivalLast>=3){advance=()=>EnterFestival(FestivalLast);ui.Button("Continue level "+FestivalLast,325,130,373,advance);}}
-        ui.Label("Maple Grove Elementary School   /   Starfall Valley",-430,319,710,50,24);
-    }
-    void Begin()=>ResumeBook();
+    void Begin(){AdventurePrefs.SetInt("lastChapter",1);ResumeBook();}
     void Walk(){
         Set("walk");kingstonTalking=false;selected=-1;area=-1;
         ui.Panel(-480,-374,548,94,"#102C45EF");location=ui.Label("",-480,-374,516,72,28);
@@ -157,7 +146,7 @@ public partial class EmmaAdventure : MonoBehaviour {
     }
     Transform[] parade=new Transform[10];
     void Finish(bool littleStars){
-        PlayerPrefs.SetInt("windowSeatUnlocked",1);
+        AdventurePrefs.SetInt("windowSeatUnlocked",1);
         camVelocity=Vector3.zero;rig.transform.SetPositionAndRotation(new Vector3(41.8f,2.8f,-9.3f),Quaternion.Euler(9,0,0));Set("end");endTime=clock;Play("win");stars=littleStars;
         hero.position=new Vector3(42,0,-1);hero.rotation=Quaternion.identity;
         for(int i=1;i<4;i++){cast[i].root.position=new Vector3(42+(i==1?-2.61f:i==2?-.86f:.86f),0,-.78f);cast[i].root.rotation=Quaternion.identity;}
@@ -168,13 +157,13 @@ public partial class EmmaAdventure : MonoBehaviour {
             else {var flower=new Rig("Paper flower");flower.Paint(()=>{for(int k=0;k<6;k++)Ball(.1f*Mathf.Sin(k*1.047f),.1f*Mathf.Cos(k*1.047f),0,.14f,.14f,.06f,"#F7739A");Ball(0,0,.04f,.15f,.15f,.1f,"#FFCF22");});parade[i]=flower.root;}
         }
         ui.Button("Level 2   /   Ride home",0,271,410,()=>{LeaveEnd();StartRide();});
-        ui.Button("Replay chapter",-616,369,267,()=>{LeaveEnd();chapter=0;EnterMission();},false);ui.Button("Save & Title",605,369,245,SaveTitle,false);ui.Panel(0,-358,1190,120,"#122B45EF");ui.Label("Stars of the Show",0,-383,1100,58,43,"#FFCF5A");ui.Label("Flight  "+hits+" / 9     Best  "+PlayerPrefs.GetInt("skyBest")+" / 9     Hidden stars  "+story.Found+" / 4",0,-335,1140,50,26);
+        ui.Button("Replay chapter",-616,369,267,()=>{LeaveEnd();chapter=0;EnterMission();},false);ui.Button("Save & Title",605,369,245,SaveTitle,false);ui.Panel(0,-358,1190,120,"#122B45EF");ui.Label("Stars of the Show",0,-383,1100,58,43,"#FFCF5A");ui.Label("Flight  "+hits+" / 9     Best  "+AdventurePrefs.GetInt("skyBest")+" / 9     Hidden stars  "+story.Found+" / 4",0,-335,1140,50,26);
         Save();ui.Button("Fly again",-315,369,252,()=>{LeaveEnd();Brief(stars);});ui.Button("Explore again",0,369,290,LeaveEnd);ui.Button("New story",315,369,258,()=>{LeaveEnd();Confirm();},false);
     }
     void LeaveEnd(){for(int i=0;i<4;i++)cast[5+i].root.position=crewSpots[i];cast[4].root.position=KingstonSpot;foreach(var tr in parade)if(tr)Destroy(tr.gameObject);for(int i=1;i<=3;i++)cast[i].root.position=new Vector3((i-1)*14+2,0,0);Walk();}
     void Update(){
         clock+=Time.deltaTime;var k=Keyboard.current;
-        if(k==null)return;
+        if(k==null)return;if(mode=="title"){TitleInput(k);return;}
         if(mode=="festival"||mode=="festivalPause"||mode=="festivalMap"){FestivalUpdate(k);return;}
         if(mode=="ride"||mode=="ridePause"){RideUpdate(k);return;}
         if(started&&clock-lastWrite>4&&(mode=="walk"||mode=="flight"||mode=="stage"))Save();

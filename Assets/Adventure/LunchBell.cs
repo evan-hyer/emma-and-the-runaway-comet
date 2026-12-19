@@ -11,7 +11,7 @@ public partial class EmmaAdventure {
     bool ActionBeat=>chapter==2||chapter==3||chapter==5;
     bool Lab=>chapter>=4;
     readonly int[] team={0,2,3};
-    readonly string[] names={"Emma","Elanor","Mosley"};
+    readonly string[] names={"Emma","Eleanor","Mosley"};
     readonly string[] powers={"Wide tray","Slow motion","Super sprint"};
     readonly float[] stations={-3.15f,0,3.15f};
     readonly int[] order={0,2,1,1,2,0};
@@ -51,9 +51,9 @@ public partial class EmmaAdventure {
             objective=ui.Label("",0,-353,1116,77,32);
             ui.Panel(0,353,1270,100,"#102B46F5");
             ability=ui.Label("",0,331,1200,45,26,"#FFD673");
-            ui.Label("1   Emma      2   Elanor      3   Mosley          A / D   Move          Esc   Save & pause",0,375,1220,44,23);
+            ui.Label("1   Emma      2   Eleanor      3   Mosley          A / D   Move          Esc   Save & pause",0,375,1220,44,23);
         }else{
-            string title=chapter==1?"Kingston   /   The lunch bell":chapter==4?"Elanor   /   Below the cafeteria":"Kingston   /   Curtain call";
+            string title=chapter==1?"Kingston   /   The lunch bell":chapter==4?"Eleanor   /   Below the cafeteria":"Kingston   /   Curtain call";
             string line=chapter==1?"My trick was supposed to make ONE apple disappear. I hit the lunch button instead! Catch five apples. Then toss one at the off switch!":
               chapter==4?"The model opened a secret lift! That's the old mechanical school cat. Its lunch bell is stuck on repeat. I know a song that might calm it down.":
               "I found the off switch! The cat's purring, the S is back, and my spotlight is yours. Emma, let's give that comet a sky full of friends.";
@@ -70,7 +70,7 @@ public partial class EmmaAdventure {
     }
     void StagePause(){
         Set("stagePause");Save();ui.Card("Adventure saved",chapter==2&&caught==5?"Press Space as the pointer crosses the green stripe to shut off the launcher.":chapter==2?
-            "Stand under the glowing star to catch each apple. Emma has a wide tray. Elanor slows time. Mosley runs fastest. Switch with 1, 2 or 3.":
+            "Stand under the glowing star to catch each apple. Emma has a wide tray. Eleanor slows time. Mosley runs fastest. Switch with 1, 2 or 3.":
             "Move to the gold star. Choose the teammate shown at the top with 1, 2 or 3, then press E to repair the project.");
         ui.Button("Resume",-156,124,263,ShowBeat);ui.Button("Save & Title",156,124,268,SaveTitle,false);
     }

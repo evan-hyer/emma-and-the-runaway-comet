@@ -11,18 +11,18 @@ public partial class EmmaAdventure {
     }
     FestivalData fest;
     int level;
-    int FestivalMax=>Mathf.Clamp(Mathf.Max(PlayerPrefs.GetInt("festivalMax"),PlayerPrefs.GetInt("homeSafe")==1?3:0),0,5);
-    int FestivalLast=>Mathf.Clamp(PlayerPrefs.GetInt("festivalLast"),0,FestivalMax);
+    int FestivalMax=>Mathf.Clamp(Mathf.Max(AdventurePrefs.GetInt("festivalMax"),AdventurePrefs.GetInt("homeSafe")==1?3:0),0,5);
+    int FestivalLast=>Mathf.Clamp(AdventurePrefs.GetInt("festivalLast"),0,FestivalMax);
     string FestivalSlot=>"lanternSave"+level;
     readonly string[] episodes={"Firefly Choir","Moonlit Millpond","Windmill Night"};
     readonly string[] prologues={
         "Elijah   /   Your postcard just unfolded into a whole garden! The wind blew the festival song away. Listen to the fireflies and play the five mushroom bells.",
         "Evelyn   /   Our postcard folded itself into a boat! Bring the barn lantern to the gold star. Mosley says the boat glides until a rock or a bank stops it.",
-        "Nora   /   The lanterns are almost ready. Pier is tying them down. Cross three bridges between gusts, then play the song that lights up the windmill!"};
+        "Nora   /   The lanterns are almost ready. Pierre is tying them down. Cross three bridges between gusts, then play the song that lights up the windmill!"};
     readonly string[] endings={
         "The barn lantern blinks in time with Elijah's song. A blue tower rises from the next fold of the postcard.",
         "The tower lights up! Mosley turns the wheel and a path of lanterns appears across the water.",
-        "Pier saved a light for everyone. Emma unfolds her postcard one last time. All five adventures fit inside, and every friend has signed the back."};
+        "Pierre saved a light for everyone. Emma unfolds her postcard one last time. All five adventures fit inside, and every friend has signed the back."};
     readonly int[][] tunes={new[]{0,2,1},new[]{3,1,4,2},new[]{2,0,4,1,3},new[]{0,2,1,4,3,0}};
     readonly int[][] stones={new[]{3,20,12,6,1},new[]{17,9,16,12,14,2,5},new[]{1,3,9,22,8,19}};
     readonly int[] delta={-1,5,-5,1};
@@ -42,16 +42,16 @@ public partial class EmmaAdventure {
         ui.Label("Choose an adventure. Each level keeps its own save.",0,-174,1100,60,28);
         for(int i=3;i<=5;i++){
             int n=i;float y=-62+(i-3)*101;
-            if(i<=FestivalMax)ui.Button(i+"     "+episodes[i-3]+(PlayerPrefs.GetInt("lit"+i)==1?"     /     Complete":PlayerPrefs.HasKey("lanternSave"+i)?"     /     Resume":""),0,y,720,()=>EnterFestival(n),i==FestivalLast||FestivalLast==0&&i==3);
+            if(i<=FestivalMax)ui.Button(i+"     "+episodes[i-3]+(AdventurePrefs.GetInt("lit"+i)==1?"     /     Complete":AdventurePrefs.HasKey("lanternSave"+i)?"     /     Resume":""),0,y,720,()=>EnterFestival(n),i==FestivalLast||FestivalLast==0&&i==3);
             else{ui.Panel(0,y,720,64,"#243952");ui.Label(i+"     "+episodes[i-3]+"     /     Finish level "+(i-1),0,y,696,60,26,"#B9C7DA");}
         }
         ui.Button("Title",0,284,231,Title,false);
     }
     void EnterFestival(int n,bool fresh=false){
         if(n<3||n>FestivalMax)return;
-        level=n;started=true;fest=null;
-        if(!fresh&&PlayerPrefs.HasKey(FestivalSlot)){
-            try{fest=JsonUtility.FromJson<FestivalData>(PlayerPrefs.GetString(FestivalSlot));}catch(System.ArgumentException){}
+        AdventurePrefs.SetInt("lastChapter",n);level=n;started=true;fest=null;
+        if(!fresh&&AdventurePrefs.HasKey(FestivalSlot)){
+            try{fest=JsonUtility.FromJson<FestivalData>(AdventurePrefs.GetString(FestivalSlot));}catch(System.ArgumentException){}
         }
         if(fest==null||fest.round<0||fest.round>2||fest.cell<0||fest.cell>24||fest.phase<0||fest.phase>3||
             fest.phase==2&&level!=5||fest.answer<0||fest.answer>=Phrase.Length)fest=new FestivalData();
@@ -59,8 +59,8 @@ public partial class EmmaAdventure {
         festivalRoot.gameObject.SetActive(true);FestivalScreen();
     }
     void SaveFestival(){
-        PlayerPrefs.SetInt("festivalMax",Mathf.Max(level,FestivalMax));PlayerPrefs.SetInt("festivalLast",level);
-        PlayerPrefs.SetString(FestivalSlot,JsonUtility.ToJson(fest));PlayerPrefs.Save();lastWrite=clock;
+        AdventurePrefs.SetInt("festivalMax",Mathf.Max(level,FestivalMax));AdventurePrefs.SetInt("festivalLast",level);
+        AdventurePrefs.SetString(FestivalSlot,JsonUtility.ToJson(fest));AdventurePrefs.Save();lastWrite=clock;
     }
     void FestivalTitle(){SaveFestival();festivalRoot.gameObject.SetActive(false);Title();}
     void FestivalPause(){
@@ -101,11 +101,11 @@ public partial class EmmaAdventure {
             }
         }
         if(fest.phase==1&&level==4)Message(new[]{"Mosley   /   Sail to the gold star. Rocks are your brakes!","Evelyn   /   The reeds have shifted. Try a turn near the bank.","Mosley   /   Last lock! Sometimes you have to sail away from the star."}[fest.round],3.1f);
-        if(fest.phase==1&&level==5&&NeedsLight)Message(fest.round==1?"Pier   /   My lantern blew away! Can you bring it to the star?":"Nora   /   Two lanterns left! Look for the pink light at each corner.",3.4f);
+        if(fest.phase==1&&level==5&&NeedsLight)Message(fest.round==1?"Pierre   /   My lantern blew away! Can you bring it to the star?":"Nora   /   Two lanterns left! Look for the pink light at each corner.",3.4f);
         DrawFestival();SaveFestival();
     }
     void WinFestival(){
-        fest.phase=3;fest.answer=0;PlayerPrefs.SetInt("lit"+level,1);PlayerPrefs.SetInt("festivalMax",Mathf.Max(FestivalMax,Mathf.Min(5,level+1)));
+        fest.phase=3;fest.answer=0;AdventurePrefs.SetInt("lit"+level,1);AdventurePrefs.SetInt("festivalMax",Mathf.Max(FestivalMax,Mathf.Min(5,level+1)));
         Play("win");FestivalScreen();
     }
     void RoundWon(){
@@ -179,7 +179,7 @@ public partial class EmmaAdventure {
         if(fest.cell==24&&(!NeedsLight||level==4)){RoundWon();return;}
         if(level==5&&NeedsLight&&fest.cell==LightCell){
             fest.rescued++;Play("find");SaveFestival();
-            Message(NeedsLight?"One safe! Grab the other lantern.":"Pier   /   You got it! Now head for the star.",1.6f);
+            Message(NeedsLight?"One safe! Grab the other lantern.":"Pierre   /   You got it! Now head for the star.",1.6f);
         }
         int row=fest.cell/5;
         if(level==5&&row>=1&&row<=fest.round+1&&Mathf.Abs(GustX(row)-BoardPoint(fest.cell).x)<.65f){

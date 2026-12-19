@@ -9,7 +9,7 @@ public sealed class Cast3 {
     readonly Transform body,head;
     readonly Transform[] arms=new Transform[2], legs=new Transform[2], knees=new Transform[2], feet=new Transform[2], eyes=new Transform[2], forearms=new Transform[2];
     readonly Dictionary<string,Material> dyes=new Dictionary<string,Material>();
-    readonly bool elijah,pier,evelyn,nora,hunter,officer,rosie,giada,teacher,emma,elanor,mosley,kingston;
+    readonly bool elijah,pierre,evelyn,nora,hunter,officer,rosie,giada,teacher,emma,eleanor,mosley,kingston;
     readonly string skin,hair,shirt,pants,sleeve,shoe,iris;
     readonly float offset,wide;
     float gait,weight,speech;
@@ -85,17 +85,17 @@ public sealed class Cast3 {
             return Sample(path,v)+radius*(Cos(a)*side+Sin(a)*other);},true,true);
     }
     public Cast3(string id){
-        root=Node(null,id,Vector3.zero);elijah=id=="elijah";pier=id=="pier";evelyn=id=="evelyn";nora=id=="nora";hunter=id=="hunter";officer=id=="gossett";rosie=id=="rosie";giada=id=="giada";teacher=id=="peters"||hunter||officer;emma=id=="emma";elanor=id=="elanor";kingston=id=="kingston";mosley=id=="mosley"||kingston||pier||elijah;
-        offset=elijah?2.45f:pier?5.9f:evelyn?1.2f:nora?3.9f:hunter?5.3f:officer?2.7f:rosie?.7f:giada?4:emma?0:elanor?1.55f:mosley?3.1f:4.6f;
-        wide=elijah?1.04f:evelyn?.98f:officer?1.12f:giada?.95f:kingston?1.047f:mosley?.96f:elanor?1.025f:teacher?.93f:1;
-        skin=kingston?"E9B68D":emma?"EAB18A":elanor?"F6C9B0":mosley?"F1BEA0":"E8AD8C";
-        hair=kingston?"A34D26":emma?"5C3223":elanor?"321F2C":mosley?"40281F":"743E2C";
-        iris=kingston?"547394":emma?"724027":elanor?"552F25":mosley?"427265":"427B78";
-        shirt=kingston?"B43735":emma?"FFF7EA":elanor?"8A70B0":mosley?"328E83":"3E6493";
-        sleeve=kingston?"FCE3BD":emma?shirt:elanor?"F3AA90":shirt;
-        pants=kingston?"293451":emma?"365F88":elanor?"655686":mosley?"344567":"313548";
-        shoe=kingston?"B82F31":emma?"B94F45":elanor?"A8375A":mosley?"3A7493":"693C30";
-        root.localScale=Vector3.one*(rosie?.951f:giada?1.038f:officer?1.31f:hunter?1.19f:kingston?1.066f:teacher?1.24f:mosley?1.015f:elanor?.977f:1);
+        root=Node(null,id,Vector3.zero);elijah=id=="elijah";pierre=id=="pierre";evelyn=id=="evelyn";nora=id=="nora";hunter=id=="hunter";officer=id=="gossett";rosie=id=="rosie";giada=id=="giada";teacher=id=="peters"||hunter||officer;emma=id=="emma";eleanor=id=="eleanor";kingston=id=="kingston";mosley=id=="mosley"||kingston||pierre||elijah;
+        offset=elijah?2.45f:pierre?5.9f:evelyn?1.2f:nora?3.9f:hunter?5.3f:officer?2.7f:rosie?.7f:giada?4:emma?0:eleanor?1.55f:mosley?3.1f:4.6f;
+        wide=elijah?1.04f:evelyn?.98f:officer?1.12f:giada?.95f:kingston?1.047f:mosley?.96f:eleanor?1.025f:teacher?.93f:1;
+        skin=kingston?"E9B68D":emma?"EAB18A":eleanor?"F6C9B0":mosley?"F1BEA0":"E8AD8C";
+        hair=kingston?"A34D26":emma?"5C3223":eleanor?"321F2C":mosley?"40281F":"743E2C";
+        iris=kingston?"547394":emma?"724027":eleanor?"552F25":mosley?"427265":"427B78";
+        shirt=kingston?"B43735":emma?"FFF7EA":eleanor?"8A70B0":mosley?"328E83":"3E6493";
+        sleeve=kingston?"FCE3BD":emma?shirt:eleanor?"F3AA90":shirt;
+        pants=kingston?"293451":emma?"365F88":eleanor?"655686":mosley?"344567":"313548";
+        shoe=kingston?"B82F31":emma?"B94F45":eleanor?"A8375A":mosley?"3A7493":"693C30";
+        root.localScale=Vector3.one*(rosie?.951f:giada?1.038f:officer?1.31f:hunter?1.19f:kingston?1.066f:teacher?1.24f:mosley?1.015f:eleanor?.977f:1);
         body=Node(root,"Spine",P(0,.56f,0));head=Node(body,"Head",P(0,teacher?.748f:.704f,0));
         head.localScale=Vector3.one*(teacher?.90f:1);
         if(rosie){skin="F8CEB7";hair="C48840";iris="48789B";shirt=sleeve="D8446A";pants="333F69";shoe="DC4963";}
@@ -103,12 +103,12 @@ public sealed class Cast3 {
         if(hunter){hair="483238";shirt=sleeve="397A68";pants="463554";iris="604235";}
         if(officer){hair="382923";shirt=sleeve="223753";pants="17273F";shoe="242735";}
         if(elijah){skin="B57B55";hair="30201F";shirt=sleeve="2867C1";pants="233859";iris="502C1D";shoe="DE662B";}
-        if(pier){skin="EDBB93";hair="763B23";shirt=sleeve="AC4324";pants="3E3538";iris="47756D";shoe="65433F";}
+        if(pierre){skin="EDBB93";hair="763B23";shirt=sleeve="AC4324";pants="3E3538";iris="47756D";shoe="65433F";}
         if(evelyn){skin="F1BE98";hair="211D2B";shirt=sleeve="8B50AB";pants="40375C";iris="382226";shoe="BD62AD";}
         if(nora){skin="FBD3BB";hair="BC6330";shirt=sleeve="DD4963";pants="3D6087";iris="4B829A";shoe="AD3050";}
         Face();Hair();Outfit();
         if(elijah)for(int j=-4;j<=4;j++)Oval(head,hair,P(j*.045f,.232f-.005f*j*j,.12f-.003f*j*j),.077f,.087f,.095f);
-        if(pier){Oval(head,"C25528",P(0,.225f,-.02f),.265f,.141f,.257f);Oval(head,"87331C",P(0,.17f,-.016f),.267f,.051f,.26f);}
+        if(pierre){Oval(head,"C25528",P(0,.225f,-.02f),.265f,.141f,.257f);Oval(head,"87331C",P(0,.17f,-.016f),.267f,.051f,.26f);}
         if(evelyn)for(int j=0;j<2;j++)Line(head,"FFBF39",.008f,P(.125f,.097f+j*.027f,.177f),P(.199f,.12f+j*.027f,.127f));
         if(nora)foreach(int d in new[]{-1,1}){
             Oval(head,hair,P(d*.24f,-.108f,-.062f),.083f,.186f,.097f,12*d);
@@ -162,7 +162,7 @@ public sealed class Cast3 {
     float Z(float x,float y)=>Depth(y,Sqrt(Max(0,1-Pow(x/Width(y),2))))+Relief(x,y);
     Vector3 F(float x,float y,float dz=.001f)=>P(x,y,Z(x,y)+dz);
     void Face(){
-        Color baseTone=C(skin),rose=C(elanor?"EF867F":"EB7869"),shadow=C(elanor?"AE615C":"965044");
+        Color baseTone=C(skin),rose=C(eleanor?"EF867F":"EB7869"),shadow=C(eleanor?"AE615C":"965044");
         var mat=Pattern(384,256,(u,v)=>{
             float y=-.22899f+.49398f*v,a=(u-.5f)*2*PI,x=Abs(Width(y)*Sin(a));
             if(Cos(a)<0)return baseTone;
@@ -186,7 +186,7 @@ public sealed class Cast3 {
         for(int i=0;i<2;i++){
             int side=i*2-1;float cx=side*(teacher?.082f:.084f)*wide;
             Oval(head,skin,P(.205f*side,-.038f,-.012f),.036f,.057f,.028f);
-            Oval(head,elanor?"DC907D":"CE8069",P(.22f*side,-.035f,.011f),.015f,.03f,.006f);
+            Oval(head,eleanor?"DC907D":"CE8069",P(.22f*side,-.035f,.011f),.015f,.03f,.006f);
             if(!mosley&&!officer)Oval(head,"FFC668",P(.221f*side,-.078f,.017f),.009f,.01f,.008f);
             var eye=eyes[i]=Node(head,"Eyelids",P(0,.004f,0));
             Vector3 EyePoint(float u,float v){
@@ -211,7 +211,7 @@ public sealed class Cast3 {
         if(teacher&&!officer&&!hunter)Line(head,"553244",.005f,P(-.017f,.012f,.233f),P(0,.019f,.235f),P(.017f,.012f,.233f));
         var smileTr=Surface(head,"Smile",Pattern(128,64,(u,v)=>{
             float k=Abs(2*u-1);
-            if(v>.84f||v<.18f)return C(elanor?"BA5659":"BB5654");
+            if(v>.84f||v<.18f)return C(eleanor?"BA5659":"BB5654");
             if(v>.44f&&k<.91f)return C("FFF4DE");
             return C(v<.28f?"BD5F63":"672C37");
         }),48,12,(u,v)=>{
@@ -238,7 +238,7 @@ public sealed class Cast3 {
         Surface(head,"Swept hair",silk,152,46,(u,v)=>{
             float a=(u-.5f)*2*PI,ax=Abs(a),t=1-v;
             float border=SmoothStep(0,1,InverseLerp(.77f,1.32f,ax));
-            float length=officer?.055f:rosie?.095f:hunter?.17f:mosley?.061f:elanor?.09f:teacher?.305f:.335f;
+            float length=officer?.055f:rosie?.095f:hunter?.17f:mosley?.061f:eleanor?.09f:teacher?.305f:.335f;
             float fringe=mosley?.015f*Sin(5*a+.9f)+.014f*Cos(9*a):.016f*Cos(4*a);
             float end=Lerp((mosley?.177f:.15f)+fringe-.063f*Pow(Min(1,Abs(a-part)),.68f),-length+.019f*Sin(6*a)+.011f*Cos(11*a),border);
             float y=Lerp(.31f,end,t*t);
@@ -249,7 +249,7 @@ public sealed class Cast3 {
             float taper=SmoothStep(0,1,InverseLerp(-.10f,-.35f,y));
             float w=.247f*wide+.009f*Sin(13*a+t*2)+.004f*Sin(31*a+3*t)+.026f*taper;
             float d=.25f+.006f*Cos(a*11+t*2);
-            if(elanor||mosley){w-=.035f*taper;d-=.028f*taper;}
+            if(eleanor||mosley){w-=.035f*taper;d-=.028f*taper;}
             float front=d*r*Cos(angle)-.028f; if(emma||teacher)front+=.038f*taper*Sin(4*a);
             if(border<1)front+=.023f*(1-border)*r;
             return P(r*w*Sin(angle),y,front);
@@ -266,7 +266,7 @@ public sealed class Cast3 {
                         P(side*(.211f+q*.44f),-.184f,.106f-q*1.3f),
                         P(side*(.26f+q*.28f),(rosie||hunter?-.16f:-.29f)+.019f*j,.067f-q));
                 }
-            }else if(officer){continue;}else if(elanor){
+            }else if(officer){continue;}else if(eleanor){
                 var puff=P(side*.225f,.203f,-.075f);
                 Oval(head,hair,puff,.128f,.128f,.131f);
                 for(int j=0;j<26;j++){
@@ -304,9 +304,9 @@ public sealed class Cast3 {
             Oval(body,"D05276",P(0,.354f,.141f),.014f,.018f,.008f);
         }
         for(int side=-1;side<=1;side+=2){
-            if(emma||elanor){
+            if(emma||eleanor){
                 Line(body,emma?"1C7377":"EDAE98",.019f,P(.13f*side,.143f,-.17f),P(.146f*side,.396f,-.092f),P(.128f*side,.425f,.026f),P(.125f*side,.316f,.11f),P(.143f*side,.143f,.083f),P(.175f*side,.122f,0),P(.17f*side,.14f,-.102f));
-                if(elanor)Oval(body,"FFCA72",P(side*.125f,.315f,.127f),.015f,.015f,.008f);
+                if(eleanor)Oval(body,"FFCA72",P(side*.125f,.315f,.127f),.015f,.015f,.008f);
             }else{
                 Line(body,kingston?"FFCB6C":teacher?"678CB5":"99D2B4",.018f,P(side*.088f,.422f+rise,.068f),P(side*.089f,.372f+rise,.119f),P(side*.041f,.294f,.14f),P(side*.008f,.204f,.131f));
                 Line(body,kingston?"782031":teacher?"304E79":"1D625F",.009f,P(side*.14f,.157f,.082f),P(side*.071f,.112f,.123f));
