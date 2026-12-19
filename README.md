@@ -8,7 +8,7 @@ Catch flying apples, pilot a paper comet through nine golden rings, and follow a
 
 ## Main menu
 
-Choose **New Game** to begin in the classroom without losing your earlier progress. **Saves** switches between adventures. **Continue** returns to your last chapter, and **Chapters** shows all five levels and how to unlock them. Use the mouse or arrow keys and Enter. Escape goes back.
+Choose **New Game** to begin in the classroom without losing your earlier progress. **Saves** switches between adventures. **Continue** returns to your last chapter, and **Chapters** shows all five levels and how to unlock them. Use the mouse or arrow keys and Enter. Escape goes back. Press F11 at any time to switch between fullscreen and windowed mode. The game remembers your choice.
 
 ## Unity project
 

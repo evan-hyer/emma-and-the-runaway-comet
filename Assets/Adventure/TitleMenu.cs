@@ -11,6 +11,32 @@ public partial class EmmaAdventure {
     int focus;
     Action back;
     Sprite pill;
+    Text displayCaption;
+    bool lastFullscreen;
+    string DisplayLabel=>Screen.fullScreen?"Windowed":"Fullscreen";
+    void InitDisplay(){
+        lastFullscreen=Screen.fullScreen;
+        if(!Application.isEditor){
+            bool desired=PlayerPrefs.GetInt("comet.fullscreen",1)==1;
+            if(desired!=lastFullscreen)SetDisplay(desired);
+        }
+    }
+    void ToggleDisplay()=>SetDisplay(!Screen.fullScreen);
+    void SetDisplay(bool full){
+        if(Application.isEditor)return;
+        int w=Display.main.systemWidth,h=Display.main.systemHeight;
+        if(full)Screen.SetResolution(w,h,FullScreenMode.FullScreenWindow);
+        else{
+            float scale=Mathf.Min(1f,w*.85f/1280f,h*.85f/720f);
+            Screen.SetResolution(Mathf.RoundToInt(1280*scale),Mathf.RoundToInt(720*scale),FullScreenMode.Windowed);
+        }
+    }
+    void LateUpdate(){
+        if(Application.isEditor||lastFullscreen==Screen.fullScreen)return;
+        lastFullscreen=Screen.fullScreen;
+        PlayerPrefs.SetInt("comet.fullscreen",lastFullscreen?1:0);PlayerPrefs.Save();
+        if(displayCaption)displayCaption.text=DisplayLabel;
+    }
     Image Round(float x,float y,float w,float h,string color){
         if(!pill){
             var tex=new Texture2D(64,64,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
@@ -92,7 +118,8 @@ public partial class EmmaAdventure {
             captions[4].text=mute?"Sound off":"Sound on";
         },24,60);
         Option("Quit",-400,394,212,QuitMenu,24,60);
-        ui.Label("Arrows + Enter",-168,394,220,52,22,"#F9FCFF");
+        Option(DisplayLabel,-168,394,212,ToggleDisplay,24,60);
+        displayCaption=captions[6];
     }
     void Chapters(){
         MenuPage("Select a chapter");

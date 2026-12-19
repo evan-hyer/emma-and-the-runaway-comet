@@ -28,6 +28,7 @@ public partial class EmmaAdventure : MonoBehaviour {
     static void Boot(){if(!FindAnyObjectByType<EmmaAdventure>())new GameObject("Emma").AddComponent<EmmaAdventure>();}
     void Start(){
         Application.targetFrameRate=60;
+        InitDisplay();
         QualitySettings.SetQualityLevel(QualitySettings.names.Length-1);
         cam=Camera.main;
         if(!cam){var go=new GameObject("Follow Camera",typeof(Camera),typeof(AudioListener));cam=go.GetComponent<Camera>();go.tag="MainCamera";}
@@ -163,7 +164,10 @@ public partial class EmmaAdventure : MonoBehaviour {
     void LeaveEnd(){for(int i=0;i<4;i++)cast[5+i].root.position=crewSpots[i];cast[4].root.position=KingstonSpot;foreach(var tr in parade)if(tr)Destroy(tr.gameObject);for(int i=1;i<=3;i++)cast[i].root.position=new Vector3((i-1)*14+2,0,0);Walk();}
     void Update(){
         clock+=Time.deltaTime;var k=Keyboard.current;
-        if(k==null)return;if(mode=="title"){TitleInput(k);return;}
+        if(k==null)return;
+        if(k.f11Key.wasPressedThisFrame){ToggleDisplay();return;}
+        if((k.leftAltKey.isPressed||k.rightAltKey.isPressed)&&k.enterKey.wasPressedThisFrame)return;
+        if(mode=="title"){TitleInput(k);return;}
         if(mode=="festival"||mode=="festivalPause"||mode=="festivalMap"){FestivalUpdate(k);return;}
         if(mode=="ride"||mode=="ridePause"){RideUpdate(k);return;}
         if(started&&clock-lastWrite>4&&(mode=="walk"||mode=="flight"||mode=="stage"))Save();
