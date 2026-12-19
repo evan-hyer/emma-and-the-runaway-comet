@@ -1,5 +1,11 @@
 ﻿# Emma and the Runaway Comet
 
+Catch flying apples, pilot a paper comet through nine golden rings, and follow a mysterious postcard to the Lantern Festival.
+
+[![Emma flying the paper comet through golden rings. Click to download the one-minute trailer.](docs/trailer.jpg)](https://github.com/evan-hyer/emma-and-the-runaway-comet/releases/download/trailer-v1/emma-and-the-runaway-comet.mp4)
+
+**[Download the official trailer](https://github.com/evan-hyer/emma-and-the-runaway-comet/releases/download/trailer-v1/emma-and-the-runaway-comet.mp4)** · 60 seconds · MP4 · English narration and optional captions
+
 ## Unity project
 
 Use Unity 6000.7.0f1 with the Universal Render Pipeline. Open Assets/Scenes/SampleScene.unity and press Play. EmmaAdventure builds the school and characters when the scene starts, so Edit mode shows the template camera and light. The game runs locally with no cloud player account.
